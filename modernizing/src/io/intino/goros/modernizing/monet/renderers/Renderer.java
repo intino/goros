@@ -34,7 +34,8 @@ public abstract class Renderer {
 	protected void writeFrame(File file, String content) {
 		try {
 			file.getParentFile().mkdirs();
-			Files.write(file.toPath(), content.getBytes(StandardCharsets.UTF_8));
+			String output = file.getName().endsWith(".konos") ? KonosNameNormalizer.normalize(content) : content;
+			Files.write(file.toPath(), output.getBytes(StandardCharsets.UTF_8));
 		} catch (IOException e) {
 			Logger.getGlobal().severe(e.getMessage());
 		}

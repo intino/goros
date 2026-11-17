@@ -66,7 +66,6 @@
     <orderEntry type="library" name="Intino: commons-lang:commons-lang:2.1" level="project" />
     <orderEntry type="library" name="Intino: oro:oro:2.0.8" level="project" />
     <orderEntry type="library" name="Intino: org.scribe:scribe:1.1.3" level="project" />
-    <orderEntry type="library" name="Intino: org.apache.velocity:velocity-tools:1.4" level="project" />
     <orderEntry type="library" name="Intino: commons-beanutils:commons-beanutils:1.7.0" level="project" />
     <orderEntry type="library" name="Intino: commons-digester:commons-digester:1.8" level="project" />
     <orderEntry type="library" name="Intino: commons-chain:commons-chain:1.1" level="project" />
@@ -269,6 +268,8 @@
     <orderEntry type="module" module-name="unit-elements" />
     <orderEntry type="library" name="Intino: io.intino.alexandria:ui-framework:6.5.20" level="project" />
     <orderEntry type="library" name="Intino: io.intino.alexandria:http:2.2.12" level="project" />
-    <orderEntry type="library" name="Intino: org.siani.monet:space:2.1.14" level="project" />
+    <orderEntry type="library" name="Intino: org.siani.monet:space:2.2.0" level="project" />
+    <orderEntry type="library" name="Intino: org.apache.velocity:velocity-tools:2.0" level="project" />
+    <orderEntry type="library" name="Intino: dom4j:dom4j:1.1" level="project" />
   </component>
 </module>

@@ -1,6 +1,6 @@
 {
      "name": "unit-elements",
-     "version": "2.2.1",
+     "version": "2.3.0",
      "description": "",
      "main": "src/App.js",
      "scripts": {
@@ -79,6 +79,11 @@
           "react-moment": "^0.8.4"
      },
      "resolutions": {
+          "react": "^16.13.1",
+          "react-dom": "^16.13.1",
+          "react-is": "^16.13.1"
+     },
+     "overrides": {
           "react": "^16.13.1",
           "react-dom": "^16.13.1",
           "react-is": "^16.13.1"

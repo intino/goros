@@ -616,6 +616,18 @@ rule type(compositeView)
         <<$displayProvider>>
     }
 
+rule type(show, composite, conditional) and trigger(init)
+    enabled.onToggle(e -> {
+        save(b -> field.setEnabled(e.state() == io.intino.alexandria.ui.displays.events.actionable.ToggleEvent.State.On));
+        refresh();
+    });
+
+rule type(show, composite, conditional) and trigger(refresh)
+    boolean compositeEnabled = field.isEnabled();
+    enabled.state(compositeEnabled ? io.intino.alexandria.ui.displays.events.actionable.ToggleEvent.State.On : io.intino.alexandria.ui.displays.events.actionable.ToggleEvent.State.Off);
+    enabled.readonly(readonly);
+    content.visible(compositeEnabled);
+
 rule type(compositeDisplayProvider)
     @Override
     public io.intino.alexandria.ui.displays.Display displayFor(Node node, String view) {

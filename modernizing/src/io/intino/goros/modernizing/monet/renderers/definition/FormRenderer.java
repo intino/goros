@@ -108,6 +108,7 @@ public class FormRenderer extends NodeRenderer<FormDefinition> {
 		result.add("definition", nameOf(definition));
 		result.add("label", clean(fieldProperty.getLabel()));
 		result.add("name", fieldProperty.getName());
+		if (fieldProperty.isConditional()) result.add("conditional");
 		addDisplayProvider(fieldProperty, result);
 		if (fieldProperty.isMultiple()) {
 			result.add("implements", "io.intino.alexandria.ui.displays.components.editable.Editable");
@@ -159,6 +160,7 @@ public class FormRenderer extends NodeRenderer<FormDefinition> {
 		CompositeFieldPropertyBase.ViewProperty viewProperty = field.getView();
 		CompositeFieldPropertyBase.ViewProperty.ShowProperty showProperty = viewProperty != null ? viewProperty.getShow() : null;
 		FrameBuilder result = baseFrame().add("show").add("composite");
+		if (field.isConditional()) result.add("conditional");
 		result.add(typeOf(showProperty));
 		result.add("view", nameOf(definition()));
 		result.add("definition", nameOf(definition()));

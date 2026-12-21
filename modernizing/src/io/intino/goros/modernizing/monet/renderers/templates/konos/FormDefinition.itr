@@ -131,6 +131,12 @@ rule type(field, node, multiple)
 rule type(field, node)
     InheritTemplateStamp(format=airBottom, template="FieldNodeTemplate", owner=$module+firstUpperCase~Elements.goros) $name+firstLowerCase
 
+rule type(compositeView, conditional)
+    Template(format=compositeFieldStyle) $definition+firstUpperCase~$name+firstUpperCase~Template
+        Switch(title="$label", format=airBottom) enabled as Action Readonly
+        Block content
+            $show
+
 rule type(compositeView)
     Template(format=compositeFieldStyle) $definition+firstUpperCase~$name+firstUpperCase~Template
         Text(format=h5 airBottom, value="$label")

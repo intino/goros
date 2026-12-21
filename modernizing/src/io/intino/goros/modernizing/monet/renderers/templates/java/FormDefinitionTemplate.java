@@ -13,6 +13,8 @@ public class FormDefinitionTemplate extends Template {
 
 	public List<Rule> ruleSet() {
 		List<Rule> rules = new ArrayList<>();
+		rules.add(rule().condition(all(allTypes("show", "composite", "conditional"), trigger("init"))).output(literal("enabled.onToggle(e -> {\n    save(b -> field.setEnabled(e.state() == io.intino.alexandria.ui.displays.events.actionable.ToggleEvent.State.On));\n    refresh();\n});")));
+		rules.add(rule().condition(all(allTypes("show", "composite", "conditional"), trigger("refresh"))).output(literal("boolean compositeEnabled = field.isEnabled();\nenabled.state(compositeEnabled ? io.intino.alexandria.ui.displays.events.actionable.ToggleEvent.State.On : io.intino.alexandria.ui.displays.events.actionable.ToggleEvent.State.Off);\nenabled.readonly(readonly);\ncontent.visible(compositeEnabled);")));
 		rules.add(rule().condition(all(allTypes("show", "fields"), trigger("declaration"))).output(expression().output(placeholder("field", "declaration").multiple("\n"))));
 		rules.add(rule().condition(all(allTypes("show", "layout"), trigger("declaration"))).output(expression().output(placeholder("row", "declaration").multiple("\n"))));
 		rules.add(rule().condition(all(allTypes("layoutRow"), trigger("declaration"))).output(expression().output(placeholder("element", "declaration").multiple("\n"))));

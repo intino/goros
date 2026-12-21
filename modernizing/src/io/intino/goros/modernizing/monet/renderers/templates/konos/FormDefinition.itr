@@ -134,7 +134,7 @@ rule type(field, node)
 rule type(compositeView, conditional)
     Template(format=compositeFieldStyle) $definition+firstUpperCase~$name+firstUpperCase~Template
         Switch(title="$label", format=airBottom) enabled as Action Readonly
-        Block content
+        Block conditionalContent
             $show
 
 rule type(compositeView)

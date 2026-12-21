@@ -616,17 +616,33 @@ rule type(compositeView)
         <<$displayProvider>>
     }
 
-rule type(show, composite, conditional) and trigger(init)
+rule type(show, fields, composite, conditional) and trigger(init)
     enabled.onToggle(e -> {
         save(b -> field.setEnabled(e.state() == io.intino.alexandria.ui.displays.events.actionable.ToggleEvent.State.On));
         refresh();
     });
+    <<$field+init...[$NL]>>
 
-rule type(show, composite, conditional) and trigger(refresh)
+rule type(show, fields, composite, conditional) and trigger(refresh)
     boolean compositeEnabled = field.isEnabled();
     enabled.state(compositeEnabled ? io.intino.alexandria.ui.displays.events.actionable.ToggleEvent.State.On : io.intino.alexandria.ui.displays.events.actionable.ToggleEvent.State.Off);
     enabled.readonly(readonly);
-    content.visible(compositeEnabled);
+    conditionalContent.visible(compositeEnabled);
+    <<$field+refresh...[$NL]>>
+
+rule type(show, layout, composite, conditional) and trigger(init)
+    enabled.onToggle(e -> {
+        save(b -> field.setEnabled(e.state() == io.intino.alexandria.ui.displays.events.actionable.ToggleEvent.State.On));
+        refresh();
+    });
+    <<$row+init...[$NL]>>
+
+rule type(show, layout, composite, conditional) and trigger(refresh)
+    boolean compositeEnabled = field.isEnabled();
+    enabled.state(compositeEnabled ? io.intino.alexandria.ui.displays.events.actionable.ToggleEvent.State.On : io.intino.alexandria.ui.displays.events.actionable.ToggleEvent.State.Off);
+    enabled.readonly(readonly);
+    conditionalContent.visible(compositeEnabled);
+    <<$row+refresh...[$NL]>>
 
 rule type(compositeDisplayProvider)
     @Override

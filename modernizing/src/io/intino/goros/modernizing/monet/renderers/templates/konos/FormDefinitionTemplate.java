@@ -13,7 +13,7 @@ public class FormDefinitionTemplate extends Template {
 
 	public List<Rule> ruleSet() {
 		List<Rule> rules = new ArrayList<>();
-		rules.add(rule().condition(allTypes("compositeView", "conditional")).output(literal("Template(format=compositeFieldStyle) ")).output(placeholder("definition", "firstUpperCase")).output(placeholder("name", "firstUpperCase")).output(literal("Template\n    Switch(title=\"")).output(placeholder("label")).output(literal("\", format=airBottom) enabled as Action Readonly\n    Block content\n        ")).output(placeholder("show")));
+		rules.add(rule().condition(allTypes("compositeView", "conditional")).output(literal("Template(format=compositeFieldStyle) ")).output(placeholder("definition", "firstUpperCase")).output(placeholder("name", "firstUpperCase")).output(literal("Template\n    Switch(title=\"")).output(placeholder("label")).output(literal("\", format=airBottom) enabled as Action Readonly\n    Block conditionalContent\n        ")).output(placeholder("show")));
 		rules.add(rule().condition(all(allTypes("show", "fields"), trigger("use"))).output(expression().output(placeholder("field", "use").multiple("\n"))));
 		rules.add(rule().condition(allTypes("show", "fields")).output(literal("Block content as Relative(width=90%)\n    ")).output(expression().output(placeholder("field").multiple("\n"))));
 		rules.add(rule().condition(allTypes("show", "location")).output(literal("Block(layout=Vertical Flexible, format=spaced) as Relative(height=100%) > InheritTemplateStamp(template=\"NodeLocationTemplate\", owner=")).output(placeholder("module", "firstUpperCase")).output(literal("Elements.goros) locationViewStamp")));

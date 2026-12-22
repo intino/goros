@@ -339,7 +339,7 @@ public class FormRenderer extends NodeRenderer<FormDefinition> {
 		if (hiddenRules.isEmpty()) return;
 		FrameBuilder result = baseFrame().add("formRule");
 		result.add("name", fieldProperty.getName());
-		hiddenRules.forEach(rule -> result.add("rule", new FrameBuilder("rule").add("code", rule.getCode())));
+		result.add("code", fieldProperty.getCode());
 		builder.add("formRule", result);
 	}
 

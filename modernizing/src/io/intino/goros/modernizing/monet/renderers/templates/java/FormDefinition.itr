@@ -652,10 +652,7 @@ rule type(show, layout, composite, conditional) and trigger(refresh)
     <<$row+refresh...[$NL]>>
 
 rule type(formRule) and trigger(refresh)
-    $name+firstLowerCase~.visible(<<$rule+condition... && >>);
-
-rule type(rule) and trigger(condition)
-    !node.getRules().contains("$code")
+    $name+firstLowerCase~.visible(!io.intino.goros.unit.util.NodeHelper.hasFieldFlag(node, "$code", "HIDDEN"));
 
 rule type(compositeDisplayProvider)
     @Override

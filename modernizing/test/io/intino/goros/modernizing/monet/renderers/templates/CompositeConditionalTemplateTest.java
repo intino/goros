@@ -85,4 +85,5 @@ public class CompositeConditionalTemplateTest {
 
 		assertTrue(result.contains("numeroHorasEstimadas.visible(!node.getRules().contains(\"horasOcultas\"));"));
 	}
+
 }

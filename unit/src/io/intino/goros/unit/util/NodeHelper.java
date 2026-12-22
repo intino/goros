@@ -84,6 +84,14 @@ public class NodeHelper {
         return PathHelper.nameOf(node.getDefinition());
     }
 
+    public static boolean hasFieldFlag(Node node, String fieldCode, String flag) {
+        if (node == null || node.getState() == null) return false;
+        Object fieldsFlags = node.getState().toJson().get("fieldsFlags");
+        if (!(fieldsFlags instanceof Map)) return false;
+        Object flags = ((Map<?, ?>) fieldsFlags).get(fieldCode);
+        return flags instanceof Collection && ((Collection<?>) flags).contains(flag);
+    }
+
     public static int countItems(Node node, NodeDataRequest request) {
         IndexDefinition index = Dictionary.getInstance().getIndexDefinition(((SetDefinition)node.getDefinition()).getIndex().getValue());
         request.setCodeReference(index.getCode());

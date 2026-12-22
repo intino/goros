@@ -328,6 +328,24 @@ public class FormRenderer extends NodeRenderer<FormDefinition> {
 
 	private void addField(FieldProperty fieldProperty, CompositeFieldProperty composite, FormDefinition.FormViewProperty viewProperty, FrameBuilder builder) {
 		builder.add("field", renderer(definition(), fieldProperty, composite).view(viewProperty).buildFrame().add("definition", nameOf(definition())));
+		addFormRules(fieldProperty, builder);
+	}
+
+	private void addFormRules(FieldProperty fieldProperty, FrameBuilder builder) {
+		List<FormDefinitionBase.RuleFormProperty> hiddenRules = definition().getRuleFormList().stream()
+				.filter(rule -> rule.getAddFlag().contains(FormDefinitionBase.RuleFormProperty.AddFlagEnumeration.HIDDEN))
+				.filter(rule -> rule.getTo() != null && rule.getTo().getField().stream().anyMatch(ref -> targets(fieldProperty, ref)))
+				.collect(Collectors.toList());
+		if (hiddenRules.isEmpty()) return;
+		FrameBuilder result = baseFrame().add("formRule");
+		result.add("name", fieldProperty.getName());
+		hiddenRules.forEach(rule -> result.add("rule", new FrameBuilder("rule").add("code", rule.getCode())));
+		builder.add("formRule", result);
+	}
+
+	private boolean targets(FieldProperty fieldProperty, Ref ref) {
+		String value = ref.getValue();
+		return fieldProperty.getCode().equals(value) || fieldProperty.getName().equals(value);
 	}
 
 }

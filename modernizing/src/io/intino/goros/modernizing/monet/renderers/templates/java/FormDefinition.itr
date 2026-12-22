@@ -18,6 +18,7 @@ rule type(show, fields, composite) and trigger(init)
 
 rule type(show, fields, composite) and trigger(refresh)
     <<$field+refresh...[$NL]>>
+    <<$formRule+refresh...[$NL]>>
 
 rule type(show, fields, composite) and trigger(refreshMethod)
     <<$field+refreshMethod...[$NL]>>
@@ -58,6 +59,7 @@ rule type(show, layout)
         consumer.accept(true);
         io.intino.goros.unit.util.LayerHelper.nodeLayer().saveNode(node);
         updateFields();
+        refresh();
     }
 
     private void updateFields() {
@@ -89,6 +91,7 @@ rule type(layoutElement, section) and trigger(refresh)
 
 rule type(layoutElement) and trigger(refresh)
     $field+refresh
+    $formRule+refresh
 
 rule type(layoutElement, section) and trigger(refreshMethod)
     <<$row+refreshMethod...[$NL]>>
@@ -114,6 +117,7 @@ rule type(show, fields)
         super.refresh();
         boolean isPrototype = node.isPrototype();
         <<$field+refresh...[$NL]>>
+        <<$formRule+refresh...[$NL]>>
     }
 
     <<$field+refreshMethod...[$NL]>>
@@ -122,6 +126,7 @@ rule type(show, fields)
         consumer.accept(true);
         io.intino.goros.unit.util.LayerHelper.nodeLayer().saveNode(node);
         updateFields();
+        refresh();
     }
 
     private void updateFields() {
@@ -605,6 +610,7 @@ rule type(compositeView)
             consumer.accept(true);
             changeListener.accept(new ChangeEvent(this, field));
             updateFields();
+        refresh();
         }
 
         private void updateFields() {
@@ -629,6 +635,7 @@ rule type(show, fields, composite, conditional) and trigger(refresh)
     enabled.readonly(readonly);
     conditionalContent.visible(compositeEnabled);
     <<$field+refresh...[$NL]>>
+    <<$formRule+refresh...[$NL]>>
 
 rule type(show, layout, composite, conditional) and trigger(init)
     enabled.onToggle(e -> {
@@ -643,6 +650,12 @@ rule type(show, layout, composite, conditional) and trigger(refresh)
     enabled.readonly(readonly);
     conditionalContent.visible(compositeEnabled);
     <<$row+refresh...[$NL]>>
+
+rule type(formRule) and trigger(refresh)
+    $name+firstLowerCase~.visible(<<$rule+condition... && >>);
+
+rule type(rule) and trigger(condition)
+    !node.getRules().contains("$code")
 
 rule type(compositeDisplayProvider)
     @Override

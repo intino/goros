@@ -46,4 +46,43 @@ public class CompositeConditionalTemplateTest {
 		assertTrue(result.contains("tipologiaDiscapacidad.onSelect"));
 		assertTrue(result.contains("tipologiaDiscapacidad.selection"));
 	}
+
+	@Test
+	public void hidesTheRuleTargetWhenItsRuleIsActive() {
+		FrameBuilder field = new FrameBuilder("field", "number");
+		field.add("code", "numero_sesiones");
+		field.add("name", "numeroSesiones");
+		FrameBuilder formRule = new FrameBuilder("formRule");
+		formRule.add("name", "numeroSesiones");
+		formRule.add("rule", new FrameBuilder("rule").add("code", "sesionesOcultas"));
+		FrameBuilder frame = new FrameBuilder("show", "fields");
+		frame.add("field", field);
+		frame.add("formRule", formRule);
+
+		String result = new io.intino.goros.modernizing.monet.renderers.templates.java.FormDefinitionTemplate().render(frame.toFrame());
+
+		assertTrue(result.contains("numeroSesiones.visible(!node.getRules().contains(\"sesionesOcultas\"));"));
+		assertTrue(result.contains("updateFields();\n    refresh();"));
+	}
+
+	@Test
+	public void appliesFormRulesToFieldsRenderedThroughALayout() {
+		FrameBuilder field = new FrameBuilder("field", "number");
+		field.add("code", "numero_horas_estimadas");
+		field.add("name", "numeroHorasEstimadas");
+		FrameBuilder formRule = new FrameBuilder("formRule");
+		formRule.add("name", "numeroHorasEstimadas");
+		formRule.add("rule", new FrameBuilder("rule").add("code", "horasOcultas"));
+		FrameBuilder element = new FrameBuilder("layoutElement");
+		element.add("field", field);
+		element.add("formRule", formRule);
+		FrameBuilder row = new FrameBuilder("layoutRow");
+		row.add("element", element);
+		FrameBuilder frame = new FrameBuilder("show", "layout");
+		frame.add("row", row);
+
+		String result = new io.intino.goros.modernizing.monet.renderers.templates.java.FormDefinitionTemplate().render(frame.toFrame());
+
+		assertTrue(result.contains("numeroHorasEstimadas.visible(!node.getRules().contains(\"horasOcultas\"));"));
+	}
 }
